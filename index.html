@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SafeHer – Women Safety</title>
+<meta name="description" content="SafeHer: emergency SOS, live location tracking, street view, nearby help and emergency contacts for women's safety.">
+<meta name="theme-color" content="#e11d48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--bg:#fbf5f7;--card:#ffffff;--ink:#1d1219;--muted:#6b5862;--line:#efe1e6;--rose:#ffe4ea;--red:#e11d48;--redd:#be123c;--teal:#0e7c66;--onteal:#ffffff;--amber:#b45309;--shadow:0 1px 2px rgba(60,10,30,.05),0 10px 28px -14px rgba(60,10,30,.22)}
+@media (prefers-color-scheme:dark){:root{--bg:#120b10;--card:#1c1218;--ink:#f7eef2;--muted:#b9a6b0;--line:#33232b;--rose:#3a1420;--teal:#34d3a8;--onteal:#062a22;--amber:#fbbf24;--shadow:none}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Outfit,Figtree,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+svg.i{width:20px;height:20px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Figtree,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--red)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.red:hover{background:var(--redd)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.ghost{background:transparent}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:20px;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.stack{display:grid;gap:16px;align-content:start}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2v2M4.5 5.5L6 7M19.5 5.5L18 7M6 18v-5a6 6 0 0 1 12 0v5M4 18h16v3H4z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 22v-6l-1-1v-4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4l-1 1v6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 18h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-shake" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 8v8M20 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<style>
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:20px 14px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px Outfit,sans-serif;text-decoration:none;padding:4px 10px 18px}
+.brand i{width:32px;height:32px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;font:800 11px Outfit,sans-serif;font-style:normal;flex:none}
+.nl{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;font-weight:600;color:var(--muted)}
+.nl:hover{background:var(--bg);color:var(--ink)}
+.nl.on{background:var(--rose);color:var(--red)}
+.side .help{margin-top:auto;background:var(--rose);border-radius:16px;padding:16px;display:grid;gap:10px}
+.side .help b{font:700 16px Outfit,sans-serif}
+.top{position:sticky;top:0;z-index:900;display:flex;align-items:center;gap:12px;padding:12px clamp(16px,3vw,32px);background:var(--bg);border-bottom:1px solid var(--line)}
+.top .ptitle{font:700 18px Outfit,sans-serif}
+.top .mbrand{display:none;padding:0}
+.top .end{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600;white-space:nowrap}
+.chip b{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.chip[data-s=on] b{background:var(--teal);box-shadow:0 0 0 4px rgba(14,124,102,.2)}
+.chip[data-s=wait] b{background:var(--amber)}.chip[data-s=err] b{background:var(--red)}
+#secureWarn{background:var(--red);color:#fff;padding:10px clamp(16px,3vw,32px);font-size:14px;font-weight:600}
+main{padding:clamp(18px,3vw,36px);max-width:1200px;width:100%;margin:0 auto}
+.view{display:none}
+.view.on{display:block;animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.vh{margin-bottom:22px}
+.vh h1{font-size:clamp(28px,4vw,40px)}
+.vh p{color:var(--muted);margin-top:8px;max-width:64ch}
+.bnav{display:none}
+@media (max-width:899px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  .top .ptitle{display:none}.top .mbrand{display:flex}
+  .top .call112 span{display:none}
+  main{padding-bottom:120px}
+  .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:950;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+  .bnav a{display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none}
+  .bnav a.on{color:var(--red)}
+  .bnav .bsos span:first-child{width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 16px Outfit,sans-serif;box-shadow:0 10px 24px -8px rgba(225,29,72,.7);border:4px solid var(--card)}
+}
+</style>
+<div class="app">
+  <aside class="side" aria-label="Main menu">
+    <a class="brand" href="#home"><i>SOS</i>SafeHer</a>
+    <nav id="sideNav" style="display:grid;gap:4px"></nav>
+    <div class="help">
+      <b>In danger right now?</b>
+      <span class="small">Call the national emergency number.</span>
+      <a class="btn red" href="tel:112"><svg><use href="#i-phone"/></svg>Call 112</a>
+    </div>
+  </aside>
+
+  <div>
+    <header class="top">
+      <a class="brand mbrand" href="#home"><i>SOS</i>SafeHer</a>
+      <span class="ptitle" id="ptitle">Home</span>
+      <div class="end">
+        <span class="chip" id="gpsChip" data-s="off" role="status"><b></b><span id="gpsText">Location off</span></span>
+        <a class="btn red sm call112" href="tel:112" aria-label="Call 112"><svg><use href="#i-phone"/></svg><span>112</span></a>
+      </div>
+    </header>
+    <div id="secureWarn" hidden>Location needs a secure page. Open this site over https:// (for example on Netlify or GitHub Pages) or http://localhost.</div>
+
+    <main>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--rose);border-radius:28px;padding:clamp(24px,4vw,44px)}
+.hero h1{font-size:clamp(32px,4.6vw,50px)}
+.hero p{color:var(--muted);margin-top:12px;max-width:46ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;text-decoration:none}
+.pill svg{width:16px;height:16px;color:var(--red)}
+.beacon{position:relative;width:var(--bs,clamp(200px,26vw,260px));aspect-ratio:1;margin:12px auto;display:grid;place-items:center}
+.beacon::before,.beacon::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--red);opacity:.18;animation:pulse 2.4s ease-out infinite}
+.beacon::after{animation-delay:1.2s}
+@keyframes pulse{from{transform:scale(.85);opacity:.35}to{transform:scale(1.4);opacity:0}}
+.sos-btn{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;border:0;cursor:pointer;color:#fff;background:radial-gradient(circle at 35% 30%,#ff5a7a,var(--red) 55%,#9f1239);box-shadow:0 24px 50px -12px rgba(190,18,60,.6),inset 0 -10px 30px rgba(0,0,0,.25),inset 0 6px 16px rgba(255,255,255,.35);display:grid;place-content:center;gap:2px;transition:transform .15s}
+.sos-btn:active{transform:scale(.96)}
+.sos-btn strong{font:800 clamp(52px,7vw,72px)/1 Outfit,sans-serif}
+.sos-btn span{font-size:15px;font-weight:600;opacity:.92}
+body.sos-on .beacon::before,body.sos-on .beacon::after{animation-duration:1s;opacity:.4}
+.sect{font:700 22px Outfit,sans-serif;margin:32px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{display:grid;gap:8px;align-content:start;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--red)}
+.tile i{width:46px;height:46px;border-radius:14px;background:var(--rose);color:var(--red);display:grid;place-items:center;margin-bottom:4px}
+.tile i svg{width:22px;height:22px}
+.tile b{font:700 18px Outfit,sans-serif}
+.tile span{color:var(--muted);font-size:14px}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero p{margin-inline:auto}.pills{justify-content:center}}
+</style>
+      <section class="view" id="v-home">
+        <div class="hero">
+          <div>
+            <h1 id="hHi">You're not alone.</h1>
+            <p>Everything you need in an emergency, in one place. Press SOS, share where you are, and find help nearby.</p>
+            <div class="pills">
+              <a class="pill" href="#map"><svg><use href="#i-pin"/></svg><span id="hLoc">Location off</span></a>
+              <a class="pill" href="#contacts"><svg><use href="#i-users"/></svg><span id="hCon">No contacts yet</span></a>
+              <a class="pill" href="#sos"><svg><use href="#i-alert"/></svg><span id="hLast">No SOS sent</span></a>
+            </div>
+          </div>
+          <div class="beacon"><button class="sos-btn js-sos" aria-label="Start SOS countdown"><strong>SOS</strong><span>Press for help</span></button></div>
+        </div>
+        <h2 class="sect">Features</h2>
+        <div class="tiles" id="homeTiles"></div>
+      </section>
+
+<style>
+.sosgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.sos-main{text-align:center;display:grid;gap:16px;justify-items:center;padding:28px 20px}
+.sos-main .beacon{--bs:clamp(220px,30vw,280px)}
+.msg{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere;margin:8px 0 14px}
+.log{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.log li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.log li:last-child{border-bottom:0}
+@media (max-width:899px){.sosgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+      <section class="view" id="v-sos">
+        <div class="vh"><h1>SOS alert</h1><p>Press the button to start a 5-second countdown. When it ends, your SOS screen opens with your live location ready to send to everyone on your list.</p></div>
+        <div class="sosgrid">
+          <div class="card sos-main">
+            <div class="beacon"><button class="sos-btn js-sos" aria-label="Start SOS countdown"><strong>SOS</strong><span>Press for help</span></button></div>
+            <p class="small">You can cancel during the countdown.</p>
+            <div class="row" style="justify-content:center">
+              <a class="btn red" href="tel:112"><svg><use href="#i-phone"/></svg>Call 112</a>
+              <button class="btn" id="sirenBtn" aria-pressed="false"><svg><use href="#i-bell"/></svg>Loud siren</button>
+              <button class="btn" id="shakeBtn" aria-pressed="false"><svg><use href="#i-shake"/></svg>Shake to SOS</button>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <h3>Your SOS message</h3>
+              <p class="small">This is what your contacts receive. The link opens your location on SafeHer.</p>
+              <p class="msg" id="msgPreview"></p>
+              <label>Your name (shown in the message)<input id="myName" maxlength="40" autocomplete="name"></label>
+            </div>
+            <div class="card">
+              <h3>Who gets it</h3>
+              <p class="small" id="sosWho" style="margin-bottom:12px"></p>
+              <a class="btn" href="#contacts"><svg><use href="#i-users"/></svg>Manage contacts</a>
+            </div>
+            <div class="card">
+              <h3>SOS history</h3>
+              <ul class="log" id="sosLog"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<style>
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:899px){.g2{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:480px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.fig>.fill{position:absolute;inset:0}
+@media (max-width:600px){.fig{min-height:360px}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:0}
+.stats div{border-bottom:1px solid var(--line);padding-bottom:8px}
+.stats dt{font-size:13px;color:var(--muted)}
+.stats dd{margin:0;font:700 19px Outfit,sans-serif}
+.me-dot{border-radius:50%;background:var(--red);border:4px solid #fff;box-shadow:0 0 0 6px rgba(225,29,72,.3),0 2px 8px rgba(0,0,0,.4)}
+.leaflet-container{font:14px Figtree,sans-serif;background:var(--bg)}
+.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--muted);gap:12px;justify-items:center}
+</style>
+      <section class="view" id="v-map">
+        <div class="vh"><h1>Live location tracking</h1><p>Your position updates in real time, with a red trail of the route you've taken. Tap any spot on the map to look at it in Street View.</p></div>
+        <div class="g2">
+          <div class="fig"><div class="fill" id="mapEl" aria-label="Live map"></div></div>
+          <div class="stack">
+            <div class="card stack">
+              <div class="row">
+                <button class="btn teal" id="trackBtn">Start tracking</button>
+                <button class="btn" id="followBtn" aria-pressed="true">Follow me</button>
+                <button class="btn ghost" id="clearBtn">Clear trail</button>
+              </div>
+              <dl class="stats">
+                <div><dt>Latitude</dt><dd class="num" id="sLat">–</dd></div>
+                <div><dt>Longitude</dt><dd class="num" id="sLng">–</dd></div>
+                <div><dt>Accuracy</dt><dd class="num" id="sAcc">–</dd></div>
+                <div><dt>Speed</dt><dd class="num" id="sSpd">–</dd></div>
+                <div><dt>Distance tracked</dt><dd class="num" id="sDist">0 m</dd></div>
+                <div><dt>Last update</dt><dd class="num" id="sAgo">–</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>Share where you are</h3>
+              <p class="small" style="margin-bottom:12px">Sends a link that opens your location on SafeHer, with a map and Street View.</p>
+              <div class="row"><button class="btn" id="shareBtn"><svg><use href="#i-share"/></svg>Share my location</button><a class="btn" href="#nearby"><svg><use href="#i-shield"/></svg>Find help nearby</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<style>
+.svbox iframe,.svbox .pano{width:100%;height:100%;border:0;display:block}
+.fig.max{position:fixed;inset:0;z-index:1500;border-radius:0;min-height:0}
+.fig .exit{position:absolute;top:12px;right:12px;z-index:2;display:none}
+.fig.max .exit{display:inline-flex}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:10px}
+.search{display:flex;gap:8px}
+</style>
+      <section class="view" id="v-street">
+        <div class="vh"><h1>Street view</h1><p>Look around the real street where you are, to spot landmarks you can describe to the police or your family. You can also search a place to check a route before you walk it.</p></div>
+        <div class="g2">
+          <div class="fig" id="svFig">
+            <div class="fill svbox" id="svBox"><div class="empty"><p>Start tracking or search for a place to load Street View here.</p><button class="btn teal" id="svStart">Use my location</button></div></div>
+            <button class="btn exit" id="svExit">Exit full screen</button>
+          </div>
+          <div class="stack">
+            <div class="card stack">
+              <form class="search" id="svSearch"><input id="svQ" placeholder="Search a place or address" autocomplete="off" aria-label="Search a place"><button class="btn teal" aria-label="Search"><svg><use href="#i-search"/></svg></button></form>
+              <div>
+                <p class="small">Showing</p>
+                <p class="num" id="svWhere" style="font:700 19px Outfit,sans-serif">No place yet</p>
+                <p class="small" id="svNote" style="margin-top:4px"></p>
+              </div>
+              <div class="row">
+                <button class="btn" id="svLock" aria-pressed="true">Follow my location</button>
+                <button class="btn sm" id="svLeft">Turn left</button>
+                <button class="btn sm" id="svRight">Turn right</button>
+                <button class="btn sm" id="svFull"><svg><use href="#i-expand"/></svg>Full screen</button>
+              </div>
+            </div>
+            <div class="card">
+              <details>
+                <summary>Sharper Street View (optional Google Maps key)</summary>
+                <p class="small" style="margin-bottom:10px">Without a key the page uses Google's basic Street View. A Google Maps JavaScript API key gives the full panorama and finds the nearest street automatically. The key stays in this browser only.</p>
+                <form id="keyForm" class="row"><input id="keyIn" placeholder="Paste API key" autocomplete="off" style="flex:1 1 200px"><button class="btn sm teal">Save key</button><button class="btn sm ghost" type="button" id="keyDel">Remove</button></form>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.fchip{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.fchip i{width:10px;height:10px;border-radius:50%;font-style:normal}
+.fchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fchip small{opacity:.7;font-size:13px}
+.tools select{width:auto}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:620px;overflow:auto}
+.pl{display:grid;grid-template-columns:12px minmax(0,1fr);gap:2px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pl .dot{width:12px;height:12px;border-radius:50%;margin-top:6px}
+.pl b{display:block}
+.pl span{font-size:14px;color:var(--muted)}
+.pa{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cempty{border:1.5px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--muted);list-style:none}
+</style>
+      <section class="view" id="v-nearby">
+        <div class="vh"><h1>Nearby help</h1><p>Police stations, hospitals, pharmacies and fire stations around you, sorted by distance. Map data from OpenStreetMap.</p></div>
+        <div class="tools" id="nFilter">
+          <button class="fchip" data-k="all" aria-pressed="true">All <small></small></button>
+          <button class="fchip" data-k="police" aria-pressed="false"><i style="background:#2563eb"></i>Police <small></small></button>
+          <button class="fchip" data-k="hospital" aria-pressed="false"><i style="background:#e11d48"></i>Hospitals <small></small></button>
+          <button class="fchip" data-k="pharmacy" aria-pressed="false"><i style="background:#0e7c66"></i>Pharmacies <small></small></button>
+          <button class="fchip" data-k="fire" aria-pressed="false"><i style="background:#ea580c"></i>Fire <small></small></button>
+          <select id="nRadius" aria-label="Search distance"><option value="2000">Within 2 km</option><option value="5000" selected>Within 5 km</option><option value="10000">Within 10 km</option></select>
+          <button class="btn teal" id="nRefresh"><svg><use href="#i-search"/></svg>Search near me</button>
+        </div>
+        <p class="small" id="nStatus" role="status" style="margin-bottom:12px">Press “Search near me” to find help around you.</p>
+        <div class="g2">
+          <div class="fig"><div class="fill" id="nearMapEl" aria-label="Map of nearby help"></div></div>
+          <ul class="plist" id="nList"></ul>
+        </div>
+      </section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}
+@media (max-width:899px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;gap:14px}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.contact{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.av{width:48px;height:48px;border-radius:50%;background:var(--rose);color:var(--red);display:grid;place-items:center;font:800 18px Outfit,sans-serif}
+.ci b{display:block;font-size:17px}
+.ci span{color:var(--muted);font-size:14px}
+.ca{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;font-weight:700;color:var(--red);background:var(--rose);border-radius:6px;padding:2px 6px;margin-inline-start:6px;vertical-align:middle}
+</style>
+      <section class="view" id="v-contacts">
+        <div class="vh"><h1>Emergency contacts</h1><p>The people who get your SOS message. They're saved only on this device – nothing is uploaded.</p></div>
+        <div class="cgrid">
+          <div class="card">
+            <form class="form" id="cForm" novalidate>
+              <h3 id="cFormTitle">Add a contact</h3>
+              <label>Name<input id="cName" required maxlength="40" autocomplete="off"></label>
+              <label>Phone number (with country code)<input id="cPhone" required inputmode="tel" placeholder="+91 98765 43210" maxlength="20" autocomplete="off"></label>
+              <label>Relationship<select id="cRel"><option>Family</option><option>Friend</option><option>Partner</option><option>Colleague</option><option>Neighbour</option><option>Other</option></select></label>
+              <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="cPri" style="width:20px;min-height:20px">Priority contact (listed first)</label>
+              <p class="small" id="cErr" role="alert" style="color:var(--red)"></p>
+              <div class="row"><button class="btn red" id="cSave">Save contact</button><button class="btn ghost" type="button" id="cCancel" hidden>Cancel edit</button></div>
+            </form>
+          </div>
+          <div>
+            <p class="small" id="cCount" style="margin-bottom:10px"></p>
+            <ul class="clist" id="cList"></ul>
+          </div>
+        </div>
+      </section>
+
+<style>
+.fcgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:899px){.fcgrid{grid-template-columns:minmax(0,1fr)}}
+.steps{margin:8px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--muted)}
+</style>
+      <section class="view" id="v-fakecall">
+        <div class="vh"><h1>Fake call</h1><p>Get a realistic incoming call on your screen, with a ringtone, to give yourself a reason to leave an uncomfortable situation.</p></div>
+        <div class="fcgrid">
+          <div class="card form">
+            <h3>Set up the call</h3>
+            <label>Caller name<input id="fcName" maxlength="30" placeholder="Mom"></label>
+            <label>Ring in<select id="fcDelay"><option value="0">Right now</option><option value="10" selected>10 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select></label>
+            <div class="row"><button class="btn teal" id="fcGo"><svg><use href="#i-mobile"/></svg>Schedule call</button><button class="btn ghost" id="fcCancel" hidden>Cancel scheduled call</button></div>
+            <p class="small" id="fcStatus" role="status"></p>
+          </div>
+          <div class="card">
+            <h3>How to use it</h3>
+            <ol class="steps">
+              <li>Set the caller name and delay before you need it.</li>
+              <li>Keep this page open and your volume up.</li>
+              <li>When the call rings, answer it and talk as if it's real.</li>
+              <li>Use the call as your reason to walk away to a safe place.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+<style>
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.hl{display:grid;gap:4px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;box-shadow:var(--shadow)}
+.hl:hover{border-color:var(--red)}
+.hl strong{font:800 34px/1 Outfit,sans-serif;color:var(--red)}
+.hl span{font-weight:700}
+.hl small{color:var(--muted);font-size:14px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.tip{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.tip h3{font-size:19px;margin-bottom:6px}
+.tip p{color:var(--muted)}
+</style>
+      <section class="view" id="v-helplines">
+        <div class="vh"><h1>Helplines in India</h1><p>Free, 24×7 numbers. Tap a card to call from your phone.</p></div>
+        <div class="hgrid" id="hGrid"></div>
+      </section>
+
+      <section class="view" id="v-tips">
+        <div class="vh"><h1>Safety tips</h1><p>Small habits that make it faster for help to reach you.</p></div>
+        <div class="tgrid" id="tGrid"></div>
+      </section>
+
+      <section class="view" id="v-more">
+        <div class="vh"><h1>All features</h1><p>Everything SafeHer can do.</p></div>
+        <div class="tiles" id="moreTiles"></div>
+      </section>
+
+      <section class="view" id="v-shared">
+        <div class="vh"><h1 id="shTitle">Shared location</h1><p id="shMeta"></p></div>
+        <div class="g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+          <div class="fig"><div class="fill" id="shMapEl" aria-label="Map of the shared location"></div></div>
+          <div class="fig"><div class="fill svbox" id="shSv"></div></div>
+        </div>
+        <div class="row" style="margin-top:16px"><a class="btn red" href="tel:112"><svg><use href="#i-phone"/></svg>Call 112</a><a class="btn" href="#home">Open SafeHer</a></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<nav class="bnav" aria-label="Main menu">
+  <a href="#home" data-v="home"><svg class="i"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="#map" data-v="map"><svg class="i"><use href="#i-map"/></svg><span>Map</span></a>
+  <a href="#sos" data-v="sos" class="bsos"><span>SOS</span><span>Alert</span></a>
+  <a href="#contacts" data-v="contacts"><svg class="i"><use href="#i-users"/></svg><span>Contacts</span></a>
+  <a href="#more" data-v="more"><svg class="i"><use href="#i-grid"/></svg><span>More</span></a>
+</nav>
+
+<style>
+.ov{position:fixed;inset:0;z-index:2000;background:rgba(20,6,12,.72);display:none;place-items:center;padding:16px;overflow-y:auto}
+.ov.open{display:grid}
+.dlg{width:min(560px,100%);background:var(--card);border-radius:24px;padding:clamp(20px,4vw,30px);display:grid;gap:16px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.count{font:800 clamp(96px,22vw,150px)/1 Outfit,sans-serif;color:var(--red);text-align:center}
+.dlg textarea{min-height:110px;resize:vertical}
+.alist{display:grid;gap:8px}
+.arow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.arow b{flex:1 1 140px}
+.banner{background:var(--red);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+.banner i{width:12px;height:12px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.call{width:min(380px,100%);min-height:min(640px,90vh);border-radius:32px;background:linear-gradient(#2b1a24,#0f0a0d);color:#fff;display:grid;grid-template-rows:1fr auto;padding:48px 28px 40px;text-align:center}
+.call .av{width:96px;height:96px;font-size:38px;margin:0 auto 18px;background:#4b3340;color:#fff}
+.call h3{font-size:34px}
+.call p{opacity:.75;margin-top:6px}
+.cbtns{display:flex;justify-content:space-around}
+.cbtns button{width:72px;height:72px;border-radius:50%;border:0;color:#fff;font:600 13px Figtree,sans-serif;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:3000;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;display:none;gap:14px;align-items:center;max-width:calc(100% - 32px);font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{display:flex}
+.toast button{background:none;border:0;color:#ff7a95;font:700 15px Figtree,sans-serif;cursor:pointer;min-height:36px}
+@media (max-width:899px){.toast{bottom:104px}}
+</style>
+<div class="ov" id="sosOv" role="dialog" aria-modal="true" aria-labelledby="sosTitle">
+  <div class="dlg" id="sosCd">
+    <h2 id="sosTitle" style="text-align:center;font-size:28px">Sending SOS in</h2>
+    <div class="count num" id="cdNum" aria-live="assertive">5</div>
+    <div class="row" style="justify-content:center"><button class="btn" id="cdCancel">Cancel – I'm OK</button><button class="btn red" id="cdNow">Send now</button></div>
+  </div>
+  <div class="dlg" id="sosAct" hidden>
+    <div class="banner"><i></i>SOS active · tracking your location</div>
+    <a class="btn red" href="tel:112" style="min-height:56px;font-size:18px"><svg><use href="#i-phone"/></svg>Call 112 (emergency)</a>
+    <label>Your SOS message<textarea id="sosMsg"></textarea></label>
+    <div class="row"><a class="btn teal" id="smsAll" href="#contacts">Text all contacts</a><button class="btn" id="msgCopy">Copy message</button><button class="btn ghost" id="msgRefresh">Update location</button></div>
+    <div class="alist" id="sosList"></div>
+    <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:14px">
+      <button class="btn" id="sosSiren" aria-pressed="false"><svg><use href="#i-bell"/></svg>Siren</button>
+      <button class="btn" id="sosEnd">I'm safe – end SOS</button>
+    </div>
+    <p class="small">Your phone opens the message ready to go – press send in your SMS or WhatsApp app.</p>
+  </div>
+</div>
+
+<div class="ov" id="callOv" role="dialog" aria-modal="true" aria-label="Incoming call">
+  <div class="call">
+    <div><div class="av" id="callAv">M</div><h3 id="callName">Mom</h3><p id="callState">mobile · incoming call…</p></div>
+    <div class="cbtns">
+      <button id="callDecline" style="background:#e11d48">Decline</button>
+      <button id="callAccept" style="background:#16a34a">Accept</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastAct" hidden>Undo</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('safeher.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('safeher.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const digits = p => p.replace(/[^\d]/g, '');
+const telNum = p => p.replace(/[^\d+]/g, '');
+const smsLink = (nums, body) => 'sms:' + nums.join(',') + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(body);
+const waLink = (num, body) => 'whatsapp://send?phone=' + digits(num) + (body ? '&text=' + encodeURIComponent(body) : '');
+const fmtTime = t => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const fmtWhen = t => new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+const fmtDist = m => m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(m < 10000 ? 1 : 0) + ' km';
+const isWeb = /^https?:$/.test(location.protocol);
+const myName = () => (store.get('myname', '') || '').trim();
+function placeLink(p, name) {
+  const at = p.lat.toFixed(6) + ',' + p.lng.toFixed(6);
+  if (!isWeb) return 'https://maps.google.com/?q=' + at;
+  const u = new URL(location.pathname, location.origin);
+  u.searchParams.set('at', at);
+  if (p.t) u.searchParams.set('t', String(p.t));
+  if (name) u.searchParams.set('n', name);
+  return u.toString();
+}
+
+let toastT = null;
+function toast(msg, action, label) {
+  $('#toastMsg').textContent = msg;
+  const b = $('#toastAct'); b.hidden = !action; b.textContent = label || 'Undo';
+  b.onclick = () => { action(); $('#toast').classList.remove('show'); };
+  $('#toast').classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('show'), action ? 6000 : 3500);
+}
+
+const rad = d => d * Math.PI / 180;
+function hav(a, b) {
+  const R = 6371000, dLa = rad(b.lat - a.lat), dLo = rad(b.lng - a.lng);
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function bearing(a, b) {
+  const y = Math.sin(rad(b.lng - a.lng)) * Math.cos(rad(b.lat));
+  const x = Math.cos(rad(a.lat)) * Math.sin(rad(b.lat)) - Math.sin(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.cos(rad(b.lng - a.lng));
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+function baseTiles(m) {
+  m.attributionControl.setPrefix(false);
+  return L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(m);
+}
+const noMap = el => { el.innerHTML = '<div class="empty"><p>The map could not load. Check your internet connection and reload.</p></div>'; };
+
+const FEAT = [
+  ['sos', 'SOS alert', 'Countdown, siren and instant messages to your contacts', 'i-alert'],
+  ['map', 'Live tracking', 'See yourself on the map with a trail of your route', 'i-map'],
+  ['street', 'Street view', 'Look around the street where you are', 'i-eye'],
+  ['nearby', 'Nearby help', 'Police, hospitals and pharmacies around you', 'i-shield'],
+  ['contacts', 'Emergency contacts', 'The people who get your SOS', 'i-users'],
+  ['fakecall', 'Fake call', 'A realistic call to help you leave a situation', 'i-mobile'],
+  ['helplines', 'Helplines', 'Free 24×7 numbers in India', 'i-list'],
+  ['tips', 'Safety tips', 'Habits that help you stay safe', 'i-bulb']
+];
+const TITLES = { home: 'Home', sos: 'SOS alert', map: 'Live tracking', street: 'Street view', nearby: 'Nearby help', contacts: 'Emergency contacts', fakecall: 'Fake call', helplines: 'Helplines', tips: 'Safety tips', more: 'All features', shared: 'Shared location' };
+const tileHTML = f => `<a class="tile" href="#${f[0]}"><i><svg><use href="#${f[3]}"/></svg></i><b>${f[1]}</b><span>${f[2]}</span></a>`;
+$('#homeTiles').innerHTML = FEAT.map(tileHTML).join('');
+$('#moreTiles').innerHTML = FEAT.map(tileHTML).join('');
+$('#sideNav').innerHTML = [['home', 'Home', '', 'i-home'], ...FEAT].map(f => `<a class="nl" href="#${f[0]}" data-v="${f[0]}"><svg class="i"><use href="#${f[3]}"/></svg>${f[1]}</a>`).join('');
+
+let cur = null;
+function go(v) {
+  if (!TITLES[v]) v = 'home';
+  cur = v;
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $$('.side [data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  const bset = ['home', 'map', 'sos', 'contacts'];
+  $$('.bnav [data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === (bset.includes(v) ? v : 'more')));
+  $('#ptitle').textContent = TITLES[v];
+  document.title = (v === 'home' ? 'SafeHer – Women Safety' : TITLES[v] + ' · SafeHer');
+  window.scrollTo(0, 0);
+  if (v === 'home') updateHome();
+  if (v === 'sos') updateSosView();
+  if (v === 'map') ensureMap();
+  if (v === 'nearby') { ensureNearMap(); if (!nearData && pos) findNearby(); }
+  if (v === 'shared') showShared();
+}
+window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+
+let map = null, meMarker = null, accCircle = null, trailLine = null, follow = true, centered = false;
+function ensureMap() {
+  if (map) { setTimeout(() => map.invalidateSize(), 60); return; }
+  if (!window.L) { noMap($('#mapEl')); return; }
+  map = L.map('mapEl').setView([20.59, 78.96], 5);
+  const streets = baseTiles(map);
+  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' });
+  L.control.layers({ 'Streets': streets, 'Satellite': sat }).addTo(map);
+  trailLine = L.polyline([], { color: '#e11d48', weight: 5, opacity: .85 }).addTo(map);
+  accCircle = L.circle([0, 0], { radius: 1, color: '#e11d48', weight: 1, fillOpacity: .12 });
+  meMarker = L.marker([0, 0], { icon: L.divIcon({ className: 'me-dot', iconSize: [22, 22] }), title: 'You are here' });
+  map.on('click', e => { setStreet(e.latlng.lat, e.latlng.lng, true); toast('Street View is ready for that spot', () => { location.hash = 'street'; }, 'View'); });
+  map.on('dragstart', () => { if (follow) { follow = false; syncFollow(); } });
+  drawMe();
+}
+function syncFollow() { $('#followBtn').setAttribute('aria-pressed', follow); }
+function drawMe() {
+  if (!map || !pos) return;
+  const ll = [pos.lat, pos.lng];
+  meMarker.setLatLng(ll).addTo(map);
+  accCircle.setLatLng(ll).setRadius(pos.acc).addTo(map);
+  trailLine.setLatLngs(trail);
+  if (!centered) { map.setView(ll, 17); centered = true; } else if (follow) map.panTo(ll);
+}
+
+let pos = null, watchId = null, trail = [], dist = 0;
+function setGps(s, t) { $('#gpsChip').dataset.s = s; $('#gpsText').textContent = t; }
+function startTracking() {
+  if (!('geolocation' in navigator)) { setGps('err', 'No GPS support'); toast('This browser cannot share location'); return; }
+  if (!window.isSecureContext) { $('#secureWarn').hidden = false; setGps('err', 'Needs https'); return; }
+  if (watchId != null) return;
+  setGps('wait', 'Finding you…');
+  watchId = navigator.geolocation.watchPosition(onPos, onErr, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+  $('#trackBtn').textContent = 'Stop tracking';
+  store.set('tracking', true);
+}
+function stopTracking() {
+  if (watchId != null) navigator.geolocation.clearWatch(watchId);
+  watchId = null; setGps('off', 'Location off');
+  $('#trackBtn').textContent = 'Start tracking';
+  store.set('tracking', false);
+  updateHome();
+}
+function onPos(p) {
+  const c = p.coords;
+  const np = { lat: c.latitude, lng: c.longitude, acc: Math.round(c.accuracy), speed: c.speed, heading: c.heading, t: p.timestamp || Date.now() };
+  if (pos) {
+    const d = hav(pos, np);
+    if (d > Math.max(4, np.acc / 3)) {
+      dist += d; trail.push([np.lat, np.lng]);
+      if (np.heading == null || isNaN(np.heading)) np.heading = bearing(pos, np);
+    } else if (np.heading == null || isNaN(np.heading)) np.heading = pos.heading;
+  } else trail.push([np.lat, np.lng]);
+  pos = np;
+  setGps('on', 'Live · ±' + np.acc + ' m');
+  drawMe(); drawNearMe(); updateStats(); followStreet(); updateHome();
+  if (cur === 'sos') updateSosView();
+  if (pendingNearby) { pendingNearby = false; findNearby(); }
+  if (sosActive && !msgEdited) { $('#sosMsg').value = buildMsg(); renderSosActions(); }
+}
+function onErr(e) {
+  if (e.code === 1) { stopTracking(); setGps('err', 'Permission denied'); toast('Location permission was denied. Allow it in your browser settings.'); }
+  else if (e.code === 2) setGps('err', 'Signal lost');
+  else setGps('wait', 'Still searching…');
+}
+function updateStats() {
+  if (!pos) return;
+  $('#sLat').textContent = pos.lat.toFixed(5);
+  $('#sLng').textContent = pos.lng.toFixed(5);
+  $('#sAcc').textContent = '±' + pos.acc + ' m';
+  $('#sSpd').textContent = pos.speed != null && !isNaN(pos.speed) ? (pos.speed * 3.6).toFixed(1) + ' km/h' : '0 km/h';
+  $('#sDist').textContent = fmtDist(dist);
+}
+setInterval(() => {
+  if (!pos) return;
+  const s = Math.round((Date.now() - pos.t) / 1000);
+  $('#sAgo').textContent = s < 5 ? 'just now' : s < 60 ? s + ' s ago' : Math.round(s / 60) + ' min ago';
+}, 1000);
+
+let svPoint = null, svLock = true, svLast = null, svHeading = 0, pano = null, svService = null, gLoad = null;
+const gKey = () => store.get('gkey', '');
+const svIframe = (lat, lng, h) => `<iframe title="Street View" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?layer=c&cbll=${lat},${lng}&cbp=11,${Math.round(h)},0,0,0&source=embed&output=svembed"></iframe>`;
+function setStreet(lat, lng, manual, label) {
+  if (manual) { svLock = false; $('#svLock').setAttribute('aria-pressed', 'false'); }
+  svPoint = { lat, lng, label: label || '' }; renderStreet();
+}
+function followStreet() {
+  if (!svLock || !pos) return;
+  if (svLast && hav(svLast, pos) < 25) return;
+  svLast = { lat: pos.lat, lng: pos.lng };
+  if (pos.heading != null && !isNaN(pos.heading)) svHeading = pos.heading;
+  svPoint = { ...svLast, label: '' }; renderStreet();
+}
+function svNote(t) { $('#svNote').textContent = t; }
+function renderStreet() {
+  if (!svPoint) return;
+  const { lat, lng } = svPoint;
+  $('#svWhere').textContent = lat.toFixed(5) + ', ' + lng.toFixed(5);
+  if (gKey()) loadGoogle().then(() => googleStreet(lat, lng)).catch(() => embedStreet(lat, lng));
+  else embedStreet(lat, lng);
+}
+function embedStreet(lat, lng) {
+  pano = null;
+  $('#svBox').innerHTML = svIframe(lat, lng, svHeading);
+  svNote(svLock ? 'Following you – refreshes every 25 m you move.' : (svPoint.label ? 'Showing: ' + svPoint.label : 'Showing the spot you picked.'));
+}
+function loadGoogle() {
+  if (window.google && google.maps && google.maps.StreetViewPanorama) return Promise.resolve();
+  if (gLoad) return gLoad;
+  gLoad = new Promise((res, rej) => {
+    window.__svReady = res;
+    window.gm_authFailure = () => { store.set('gkey', ''); gLoad = null; toast('Google rejected that API key – using basic Street View'); if (svPoint) embedStreet(svPoint.lat, svPoint.lng); };
+    const s = document.createElement('script');
+    s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(gKey()) + '&callback=__svReady&v=weekly';
+    s.async = true; s.onerror = () => { gLoad = null; rej(); };
+    document.head.appendChild(s);
+  });
+  return gLoad;
+}
+function googleStreet(lat, lng) {
+  if (!pano) {
+    $('#svBox').innerHTML = '<div class="pano" id="svPano"></div>';
+    pano = new google.maps.StreetViewPanorama($('#svPano'), { addressControl: true, fullscreenControl: false, motionTracking: false });
+    svService = new google.maps.StreetViewService();
+  }
+  svService.getPanorama({ location: { lat, lng }, radius: 150 })
+    .then(({ data }) => { pano.setPano(data.location.pano); pano.setPov({ heading: svHeading, pitch: 0 }); pano.setVisible(true); svNote(svPoint.label ? 'Showing: ' + svPoint.label : (data.location.description || 'Nearest Street View image found.')); })
+    .catch(() => svNote('No Street View imagery within 150 m of this point. Try a nearby main road.'));
+}
+function turn(deg) {
+  svHeading = (svHeading + deg + 360) % 360;
+  if (pano) pano.setPov({ heading: svHeading, pitch: 0 }); else renderStreet();
+}
+function setFull(on) { $('#svFig').classList.toggle('max', on); document.body.style.overflow = on ? 'hidden' : ''; }
+async function searchPlace(q) {
+  svNote('Searching…');
+  try {
+    let u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=' + encodeURIComponent(q);
+    if (pos) u += `&viewbox=${pos.lng - 0.5},${pos.lat + 0.5},${pos.lng + 0.5},${pos.lat - 0.5}`;
+    const r = await fetch(u);
+    const j = await r.json();
+    if (!j.length) { svNote('No place found for “' + q + '”.'); return; }
+    setStreet(+j[0].lat, +j[0].lon, true, j[0].display_name);
+  } catch (e) { svNote('Search failed. Check your internet connection and try again.'); }
+}
+
+const CATS = {
+  police: { label: 'Police station', col: '#2563eb', tags: ['police'] },
+  hospital: { label: 'Hospital', col: '#e11d48', tags: ['hospital', 'clinic'] },
+  pharmacy: { label: 'Pharmacy', col: '#0e7c66', tags: ['pharmacy'] },
+  fire: { label: 'Fire station', col: '#ea580c', tags: ['fire_station'] }
+};
+const catOf = a => Object.keys(CATS).find(k => CATS[k].tags.includes(a));
+let nearMap = null, nearLayer = null, nearMe = null, nearData = null, nearFilter = 'all', pendingNearby = false, nearBusy = false;
+function ensureNearMap() {
+  if (nearMap) { setTimeout(() => nearMap.invalidateSize(), 60); return; }
+  if (!window.L) { noMap($('#nearMapEl')); return; }
+  nearMap = L.map('nearMapEl').setView(pos ? [pos.lat, pos.lng] : [20.59, 78.96], pos ? 14 : 5);
+  baseTiles(nearMap);
+  nearLayer = L.layerGroup().addTo(nearMap);
+  drawNearMe();
+  if (nearData) renderNear();
+}
+function drawNearMe() {
+  if (!nearMap || !pos) return;
+  if (!nearMe) nearMe = L.circleMarker([pos.lat, pos.lng], { radius: 9, color: '#fff', weight: 3, fillColor: '#1d1219', fillOpacity: 1 }).bindTooltip('You are here');
+  nearMe.setLatLng([pos.lat, pos.lng]).addTo(nearMap);
+}
+const nStatus = t => { $('#nStatus').textContent = t; };
+async function overpass(q) {
+  const eps = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  let last = null;
+  for (const u of eps) {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 25000);
+    try {
+      const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.json();
+    } catch (e) { last = e; } finally { clearTimeout(tm); }
+  }
+  throw last;
+}
+async function findNearby() {
+  if (nearBusy) return;
+  if (!pos) { pendingNearby = true; startTracking(); nStatus('Waiting for your location… allow location access when your browser asks.'); return; }
+  nearBusy = true; $('#nRefresh').disabled = true;
+  const at = { lat: pos.lat, lng: pos.lng }, r = +$('#nRadius').value;
+  nStatus('Searching within ' + fmtDist(r) + ' of you…');
+  const q = `[out:json][timeout:25];nwr["amenity"~"^(police|hospital|clinic|pharmacy|fire_station)$"](around:${r},${at.lat},${at.lng});out center 150;`;
+  try {
+    const j = await overpass(q);
+    nearData = (j.elements || []).map(e => {
+      const t = e.tags || {}, k = catOf(t.amenity);
+      const lat = e.lat != null ? e.lat : (e.center && e.center.lat), lng = e.lon != null ? e.lon : (e.center && e.center.lon);
+      if (lat == null || lng == null || !k) return null;
+      const addr = [t['addr:housenumber'], t['addr:street'], t['addr:suburb'] || t['addr:city']].filter(Boolean).join(', ');
+      const phone = (t.phone || t['contact:phone'] || t['contact:mobile'] || '').split(/[;,]/)[0].trim();
+      return { k, lat, lng, name: t.name || t['name:en'] || CATS[k].label, phone, addr, d: hav(at, { lat, lng }) };
+    }).filter(Boolean).sort((a, b) => a.d - b.d);
+    renderNear();
+    nStatus(nearData.length ? `Found ${nearData.length} places within ${fmtDist(r)}, closest first.` : `Nothing found within ${fmtDist(r)}. Try a bigger distance.`);
+  } catch (e) {
+    nStatus('Could not load nearby places. Check your internet connection and try again.');
+  } finally { nearBusy = false; $('#nRefresh').disabled = false; }
+}
+function renderNear() {
+  const all = nearData || [];
+  $$('#nFilter [data-k]').forEach(b => {
+    const k = b.dataset.k, n = k === 'all' ? all.length : all.filter(p => p.k === k).length;
+    b.querySelector('small').textContent = nearData ? String(n) : '';
+    b.setAttribute('aria-pressed', k === nearFilter);
+  });
+  const list = all.filter(p => nearFilter === 'all' || p.k === nearFilter);
+  $('#nList').innerHTML = list.length ? list.slice(0, 80).map(p => {
+    const i = all.indexOf(p), c = CATS[p.k];
+    return `<li class="pl"><span class="dot" style="background:${c.col}"></span><div><b>${esc(p.name)}</b><span>${c.label} · <span class="num">${fmtDist(p.d)}</span>${p.addr ? ' · ' + esc(p.addr) : ''}</span></div>
+      <div class="pa"><button class="btn sm" data-a="map" data-i="${i}">On map</button><button class="btn sm" data-a="sv" data-i="${i}">Street view</button>${p.phone ? `<a class="btn sm" href="tel:${esc(telNum(p.phone))}">Call</a>` : ''}</div></li>`;
+  }).join('') : `<li class="cempty">${nearData ? 'No places of this type in range. Try a bigger distance.' : 'Press “Search near me” to see police stations, hospitals and pharmacies around you.'}</li>`;
+  if (!nearMap) return;
+  nearLayer.clearLayers();
+  const pts = [];
+  list.forEach(p => {
+    const el = document.createElement('div');
+    const b = document.createElement('b'); b.textContent = p.name; el.append(b, document.createElement('br'), CATS[p.k].label + ' · ' + fmtDist(p.d));
+    p.m = L.circleMarker([p.lat, p.lng], { radius: 8, color: '#fff', weight: 2, fillColor: CATS[p.k].col, fillOpacity: 1 }).bindPopup(el).addTo(nearLayer);
+    pts.push([p.lat, p.lng]);
+  });
+  if (pos) pts.push([pos.lat, pos.lng]);
+  if (pts.length > 1) nearMap.fitBounds(pts, { padding: [30, 30], maxZoom: 16 }); else if (pts.length) nearMap.setView(pts[0], 15);
+}
+function nearAction(e) {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const p = nearData && nearData[+b.dataset.i]; if (!p) return;
+  if (b.dataset.a === 'map') {
+    nearMap.setView([p.lat, p.lng], 17); if (p.m) p.m.openPopup();
+    if (window.innerWidth < 900) $('#nearMapEl').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } else { setStreet(p.lat, p.lng, true, p.name); location.hash = 'street'; }
+}
+
+const sp = new URLSearchParams(location.search);
+let shared = null, shMap = null;
+if (sp.get('at')) {
+  const [a, b] = sp.get('at').split(',').map(Number);
+  if (isFinite(a) && isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180) shared = { lat: a, lng: b, t: +sp.get('t') || 0, n: (sp.get('n') || '').slice(0, 40) };
+}
+function showShared() {
+  if (!shared) { $('#shTitle').textContent = 'No shared location'; $('#shMeta').textContent = 'Open a location link that someone sent you to see it here.'; return; }
+  $('#shTitle').textContent = (shared.n || 'Someone') + ' shared a location';
+  $('#shMeta').textContent = (shared.t ? 'Sent ' + fmtWhen(shared.t) + ' · ' : '') + shared.lat.toFixed(5) + ', ' + shared.lng.toFixed(5) + (pos ? ' · ' + fmtDist(hav(pos, shared)) + ' from you' : '');
+  if (!shMap && window.L) {
+    shMap = L.map('shMapEl').setView([shared.lat, shared.lng], 17);
+    baseTiles(shMap);
+    L.marker([shared.lat, shared.lng], { icon: L.divIcon({ className: 'me-dot', iconSize: [22, 22] }) }).addTo(shMap);
+  } else if (shMap) setTimeout(() => shMap.invalidateSize(), 60);
+  else noMap($('#shMapEl'));
+  if (!$('#shSv').dataset.on) { $('#shSv').innerHTML = svIframe(shared.lat, shared.lng, 0); $('#shSv').dataset.on = '1'; }
+}
+
+let ac = null, siren = null, ring = null;
+function audio() {
+  if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function setSirenUI(on) { ['#sirenBtn', '#sosSiren'].forEach(s => $(s).setAttribute('aria-pressed', on)); }
+function startSiren() {
+  try {
+    const a = audio(), o = a.createOscillator(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+    o.type = 'sawtooth'; o.frequency.value = 1000; lfo.frequency.value = 1.8; lg.gain.value = 450; g.gain.value = .4;
+    lfo.connect(lg); lg.connect(o.frequency); o.connect(g); g.connect(a.destination);
+    o.start(); lfo.start(); siren = [o, lfo, g, lg]; setSirenUI(true);
+  } catch (e) { toast('Sound is blocked in this browser'); }
+}
+function stopSiren() { if (siren) siren.forEach(n => { try { if (n.stop) n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} }); siren = null; setSirenUI(false); }
+const toggleSiren = () => siren ? stopSiren() : startSiren();
+function startRing() {
+  try {
+    const a = audio(), g = a.createGain(); g.gain.value = 0; g.connect(a.destination);
+    const os = [440, 480].map(f => { const o = a.createOscillator(); o.frequency.value = f; o.connect(g); o.start(); return o; });
+    const beat = () => { const t = a.currentTime; g.gain.setValueAtTime(.25, t); g.gain.setValueAtTime(0, t + 1.6); };
+    beat(); ring = { os, g, iv: setInterval(beat, 3600) };
+  } catch (e) {}
+}
+function stopRing() { if (!ring) return; clearInterval(ring.iv); ring.os.forEach(o => { try { o.stop(); } catch (e) {} }); ring.g.disconnect(); ring = null; }
+
+let cdTimer = null, cdLeft = 5, sosActive = false, msgEdited = false;
+const openOv = id => $(id).classList.add('open');
+const closeOv = id => $(id).classList.remove('open');
+function startCountdown() {
+  if (sosActive) { openOv('#sosOv'); return; }
+  if (cdTimer) return;
+  startTracking();
+  cdLeft = 5; $('#cdNum').textContent = cdLeft;
+  $('#sosCd').hidden = false; $('#sosAct').hidden = true; openOv('#sosOv'); $('#cdCancel').focus();
+  if (navigator.vibrate) navigator.vibrate(200);
+  cdTimer = setInterval(() => {
+    cdLeft--; $('#cdNum').textContent = cdLeft;
+    if (navigator.vibrate) navigator.vibrate(100);
+    if (cdLeft <= 0) activateSos();
+  }, 1000);
+}
+function cancelCountdown() { clearInterval(cdTimer); cdTimer = null; closeOv('#sosOv'); toast('SOS cancelled'); }
+function buildMsg() {
+  const me = myName(), who = me ? me + ' needs' : 'I need';
+  const loc = pos ? `My live location: ${placeLink(pos, me)} (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)}, ±${pos.acc} m at ${fmtTime(pos.t)})` : 'My location is not available yet – please call me now.';
+  return `EMERGENCY! ${who} help. ${loc}`;
+}
+function activateSos() {
+  clearInterval(cdTimer); cdTimer = null;
+  sosActive = true; msgEdited = false; document.body.classList.add('sos-on');
+  $('#sosMsg').value = buildMsg(); renderSosActions();
+  $('#sosCd').hidden = true; $('#sosAct').hidden = false; openOv('#sosOv');
+  if (navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 400]);
+  const log = store.get('log', []); log.unshift({ t: Date.now(), lat: pos ? pos.lat : null, lng: pos ? pos.lng : null }); store.set('log', log.slice(0, 20));
+  updateHome(); updateSosView();
+}
+function renderSosActions() {
+  const msg = $('#sosMsg').value, list = sortedContacts();
+  $('#smsAll').href = list.length ? smsLink(list.map(c => telNum(c.phone)), msg) : '#contacts';
+  $('#smsAll').textContent = list.length ? `Text all ${list.length} contact${list.length > 1 ? 's' : ''}` : 'Add contacts first';
+  $('#sosList').innerHTML = list.length ? list.map(c => `<div class="arow"><b>${esc(c.name)} <span class="small num">${esc(c.phone)}</span></b>
+    <a class="btn sm" href="tel:${esc(telNum(c.phone))}">Call</a>
+    <a class="btn sm" href="${esc(smsLink([telNum(c.phone)], msg))}">SMS</a>
+    <a class="btn sm" href="${esc(waLink(c.phone, msg))}">WhatsApp</a></div>`).join('')
+    : '<p class="small">No emergency contacts saved yet. Call 112 now, then add contacts.</p>';
+}
+function endSos() { sosActive = false; stopSiren(); document.body.classList.remove('sos-on'); closeOv('#sosOv'); toast("Glad you're safe. SOS ended."); }
+function updateSosView() {
+  $('#msgPreview').textContent = buildMsg();
+  const list = sortedContacts();
+  $('#sosWho').textContent = list.length ? `${list.length} contact${list.length > 1 ? 's' : ''}: ${list.map(c => c.name).join(', ')}.` : 'No contacts yet. Add the people you trust so you can message them in one tap.';
+  const log = store.get('log', []);
+  $('#sosLog').innerHTML = log.length ? log.slice(0, 6).map(l => `<li><span class="num">${esc(fmtWhen(l.t))}</span>${l.lat != null ? `<a href="${esc(placeLink({ lat: l.lat, lng: l.lng, t: l.t }, myName()))}">See place</a>` : '<span class="small">No location</span>'}</li>`).join('') : '<li class="small">No SOS alerts sent yet.</li>';
+}
+function updateHome() {
+  const n = myName();
+  $('#hHi').textContent = n ? `Hi ${n}, you're not alone.` : "You're not alone.";
+  $('#hLoc').textContent = pos ? 'Location live' : (watchId != null ? 'Finding you…' : 'Location off');
+  $('#hCon').textContent = contacts.length ? `${contacts.length} emergency contact${contacts.length > 1 ? 's' : ''}` : 'No contacts yet';
+  const l = store.get('log', [])[0];
+  $('#hLast').textContent = l ? 'Last SOS ' + fmtWhen(l.t) : 'No SOS sent';
+}
+
+async function copyText(t, ok) {
+  try { await navigator.clipboard.writeText(t); toast(ok); } catch (e) { toast('Copy this: ' + t); }
+}
+async function shareLocation() {
+  if (!pos) { startTracking(); toast('Getting your location – try again in a moment'); return; }
+  const text = `${myName() || 'I'} shared a live location: ${placeLink(pos, myName())}`;
+  if (navigator.share) { try { await navigator.share({ title: 'My location', text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  copyText(text, 'Location link copied – paste it into any chat');
+}
+
+let fcTimer = null, callTick = null;
+function scheduleCall() {
+  const name = ($('#fcName').value || '').trim() || 'Mom', d = +$('#fcDelay').value;
+  store.set('fcname', name); audio();
+  clearTimeout(fcTimer);
+  fcTimer = setTimeout(() => {
+    fcTimer = null; $('#fcCancel').hidden = true; $('#fcStatus').textContent = '';
+    $('#callName').textContent = name; $('#callAv').textContent = name[0].toUpperCase();
+    $('#callState').textContent = 'mobile · incoming call…'; $('#callAccept').hidden = false; $('#callDecline').textContent = 'Decline';
+    openOv('#callOv'); startRing(); if (navigator.vibrate) navigator.vibrate([800, 400, 800, 400, 800]);
+  }, d * 1000);
+  if (d) { $('#fcCancel').hidden = false; $('#fcStatus').textContent = `${name} will call at ${fmtTime(Date.now() + d * 1000)}. Keep this page open.`; }
+}
+function acceptCall() {
+  stopRing(); const t0 = Date.now();
+  $('#callAccept').hidden = true; $('#callDecline').textContent = 'End';
+  callTick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('#callState').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500);
+}
+function endCall() { stopRing(); clearInterval(callTick); closeOv('#callOv'); }
+
+let shakeOn = false, shakes = [];
+function onMotion(e) {
+  const a = e.accelerationIncludingGravity; if (!a) return;
+  if (Math.hypot(a.x || 0, a.y || 0, a.z || 0) > 28) {
+    const now = Date.now(); shakes = shakes.filter(t => now - t < 1500); shakes.push(now);
+    if (shakes.length >= 4 && !sosActive && !cdTimer) { shakes = []; startCountdown(); }
+  }
+}
+async function toggleShake() {
+  if (shakeOn) { window.removeEventListener('devicemotion', onMotion); shakeOn = false; }
+  else {
+    if (!('DeviceMotionEvent' in window)) { toast('Shake detection is not supported on this device'); return; }
+    if (typeof DeviceMotionEvent.requestPermission === 'function') {
+      try { if (await DeviceMotionEvent.requestPermission() !== 'granted') { toast('Motion permission denied'); return; } } catch (e) { toast('Motion permission failed'); return; }
+    }
+    window.addEventListener('devicemotion', onMotion); shakeOn = true;
+    toast('Shake your phone hard to start the SOS countdown');
+  }
+  $('#shakeBtn').setAttribute('aria-pressed', shakeOn);
+}
+
+let contacts = store.get('contacts', []), editId = null;
+const sortedContacts = () => [...contacts].sort((a, b) => (b.pri ? 1 : 0) - (a.pri ? 1 : 0) || a.name.localeCompare(b.name));
+const saveContacts = () => { store.set('contacts', contacts); renderContacts(); updateHome(); if (cur === 'sos') updateSosView(); if (sosActive) renderSosActions(); };
+const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+function renderContacts() {
+  const list = sortedContacts();
+  $('#cCount').textContent = list.length ? `${list.length} contact${list.length > 1 ? 's' : ''} will receive your SOS` : '';
+  $('#cList').innerHTML = list.length ? list.map(c => `<li class="contact" data-id="${esc(c.id)}">
+    <div class="av">${esc(initials(c.name))}</div>
+    <div class="ci"><b>${esc(c.name)}${c.pri ? '<span class="tag">Priority</span>' : ''}</b><span>${esc(c.rel)} · <span class="num">${esc(c.phone)}</span></span></div>
+    <div class="ca">
+      <a class="btn sm" href="tel:${esc(telNum(c.phone))}">Call</a>
+      <a class="btn sm" href="sms:${esc(telNum(c.phone))}">Text</a>
+      <a class="btn sm" href="${esc(waLink(c.phone))}">WhatsApp</a>
+      <button class="btn sm ghost" data-act="edit">Edit</button>
+      <button class="btn sm ghost" data-act="del">Delete</button>
+    </div></li>`).join('')
+    : '<li class="cempty"><p style="font-weight:700;color:var(--ink)">No emergency contacts yet</p><p>Add 2–5 people you trust. They appear on your SOS screen with one-tap Call, SMS and WhatsApp.</p></li>';
+}
+function resetForm() {
+  editId = null; $('#cForm').reset(); $('#cErr').textContent = '';
+  $('#cFormTitle').textContent = 'Add a contact'; $('#cSave').textContent = 'Save contact'; $('#cCancel').hidden = true;
+}
+function submitContact(e) {
+  e.preventDefault();
+  const name = $('#cName').value.trim(), phone = $('#cPhone').value.trim(), rel = $('#cRel').value, pri = $('#cPri').checked;
+  const n = digits(phone).length;
+  if (!name) { $('#cErr').textContent = 'Please enter a name.'; $('#cName').focus(); return; }
+  if (n < 7 || n > 15 || /[^\d+\s()-]/.test(phone)) { $('#cErr').textContent = 'Enter a valid phone number, e.g. +91 98765 43210.'; $('#cPhone').focus(); return; }
+  if (contacts.some(c => digits(c.phone) === digits(phone) && c.id !== editId)) { $('#cErr').textContent = 'This number is already saved.'; return; }
+  if (editId) { const c = contacts.find(x => x.id === editId); Object.assign(c, { name, phone, rel, pri }); toast('Contact updated'); }
+  else { contacts.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, phone, rel, pri }); toast(`${name} added`); }
+  saveContacts(); resetForm();
+}
+function contactAction(e) {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const id = b.closest('.contact').dataset.id, c = contacts.find(x => x.id === id); if (!c) return;
+  if (b.dataset.act === 'edit') {
+    editId = id; $('#cName').value = c.name; $('#cPhone').value = c.phone; $('#cRel').value = c.rel; $('#cPri').checked = !!c.pri;
+    $('#cFormTitle').textContent = 'Edit contact'; $('#cSave').textContent = 'Update contact'; $('#cCancel').hidden = false;
+    $('#cForm').scrollIntoView({ block: 'center' }); $('#cName').focus();
+  } else {
+    const idx = contacts.indexOf(c); contacts.splice(idx, 1); saveContacts();
+    toast(`${c.name} deleted`, () => { contacts.splice(idx, 0, c); saveContacts(); });
+  }
+}
+
+const helplines = [
+  ['112', 'National emergency', 'Police, fire and ambulance (ERSS)'],
+  ['181', 'Women Helpline', '24×7 support, linked to police and One Stop Centres'],
+  ['1091', 'Women in distress', 'Police women helpline'],
+  ['14490', 'NCW Women Helpline', 'National Commission for Women short code'],
+  ['7827170170', 'NCW Helpline', 'Complaints and counselling, 24×7'],
+  ['1098', 'Child Helpline', 'For anyone under 18'],
+  ['1930', 'Cyber Crime Helpline', 'Online harassment, fraud, stalking'],
+  ['102', 'Ambulance', 'National Ambulance Service']
+];
+$('#hGrid').innerHTML = helplines.map(([n, t, d]) => `<a class="hl" href="tel:${n}"><strong class="num">${n}</strong><span>${t}</span><small>${d}</small></a>`).join('');
+const tips = [
+  ['Share before you go', 'Send your route and expected arrival time to a contact when travelling late or alone.'],
+  ['Check the ride', 'Match the car number, model and driver photo before getting into a cab. Share the trip from the app.'],
+  ['Keep your phone ready', 'Keep it charged, carry a power bank, and turn on location so SOS can include your position.'],
+  ['Trust your instincts', 'If something feels wrong, move to a crowded, well-lit place – a shop, pharmacy or petrol pump.'],
+  ['Know your landmarks', 'Use Street View to note nearby shops and signs. Landmarks help responders find you fast.'],
+  ['Know where help is', 'Check Nearby help for the closest police station and hospital on routes you use often.'],
+  ['Practise once', 'Try the SOS countdown and cancel it, so your hands know what to do in a stressful moment.'],
+  ['Keep contacts current', 'Review your emergency contacts every few months and tell them they are on your list.']
+];
+$('#tGrid').innerHTML = tips.map(([h, p]) => `<div class="tip"><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+$$('.js-sos').forEach(b => b.addEventListener('click', startCountdown));
+$('#cdCancel').addEventListener('click', cancelCountdown);
+$('#cdNow').addEventListener('click', activateSos);
+$('#sosEnd').addEventListener('click', endSos);
+$('#sosOv').addEventListener('click', e => { if (e.target.id === 'sosOv' && sosActive) closeOv('#sosOv'); });
+$('#sosMsg').addEventListener('input', () => { msgEdited = true; renderSosActions(); });
+$('#msgRefresh').addEventListener('click', () => { msgEdited = false; $('#sosMsg').value = buildMsg(); renderSosActions(); toast(pos ? 'Location updated in message' : 'Still waiting for location'); });
+$('#msgCopy').addEventListener('click', () => copyText($('#sosMsg').value, 'Message copied'));
+$('#smsAll').addEventListener('click', () => { if (!contacts.length) closeOv('#sosOv'); });
+$('#sirenBtn').addEventListener('click', toggleSiren);
+$('#sosSiren').addEventListener('click', toggleSiren);
+$('#shakeBtn').addEventListener('click', toggleShake);
+$('#myName').value = myName();
+$('#myName').addEventListener('input', e => { store.set('myname', e.target.value); updateSosView(); updateHome(); });
+$('#shareBtn').addEventListener('click', shareLocation);
+$('#trackBtn').addEventListener('click', () => watchId == null ? startTracking() : stopTracking());
+$('#followBtn').addEventListener('click', () => { follow = !follow; syncFollow(); if (follow && pos && map) map.panTo([pos.lat, pos.lng]); });
+$('#clearBtn').addEventListener('click', () => { trail = pos ? [[pos.lat, pos.lng]] : []; dist = 0; if (trailLine) trailLine.setLatLngs(trail); updateStats(); toast('Trail cleared'); });
+$('#svStart').addEventListener('click', () => { svLock = true; $('#svLock').setAttribute('aria-pressed', 'true'); if (pos) { svLast = null; followStreet(); } else startTracking(); });
+$('#svLock').addEventListener('click', () => {
+  svLock = !svLock; $('#svLock').setAttribute('aria-pressed', svLock);
+  if (svLock) { svLast = null; if (pos) followStreet(); else startTracking(); }
+});
+$('#svLeft').addEventListener('click', () => turn(-90));
+$('#svRight').addEventListener('click', () => turn(90));
+$('#svFull').addEventListener('click', () => setFull(true));
+$('#svExit').addEventListener('click', () => setFull(false));
+$('#svSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('#svQ').value.trim(); if (q) searchPlace(q); });
+$('#keyForm').addEventListener('submit', e => {
+  e.preventDefault(); const k = $('#keyIn').value.trim(); if (!k) return;
+  store.set('gkey', k); $('#keyIn').value = ''; toast('Key saved – loading full Street View'); renderStreet();
+});
+$('#keyDel').addEventListener('click', () => { store.set('gkey', ''); toast('Key removed'); setTimeout(() => location.reload(), 600); });
+$('#nRefresh').addEventListener('click', findNearby);
+$('#nRadius').addEventListener('change', () => { if (nearData) findNearby(); });
+$('#nFilter').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; nearFilter = b.dataset.k; renderNear(); });
+$('#nList').addEventListener('click', nearAction);
+$('#cForm').addEventListener('submit', submitContact);
+$('#cCancel').addEventListener('click', resetForm);
+$('#cList').addEventListener('click', contactAction);
+$('#fcName').value = store.get('fcname', '');
+$('#fcGo').addEventListener('click', scheduleCall);
+$('#fcCancel').addEventListener('click', () => { clearTimeout(fcTimer); fcTimer = null; $('#fcCancel').hidden = true; $('#fcStatus').textContent = 'Scheduled call cancelled.'; });
+$('#callAccept').addEventListener('click', acceptCall);
+$('#callDecline').addEventListener('click', endCall);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (cdTimer) cancelCountdown();
+  else if ($('#callOv').classList.contains('open')) endCall();
+  else if ($('#svFig').classList.contains('max')) setFull(false);
+  else if (sosActive) closeOv('#sosOv');
+});
+
+renderContacts(); renderNear();
+go(location.hash.slice(1) || (shared ? 'shared' : 'home'));
+if (!window.isSecureContext) $('#secureWarn').hidden = false;
+else if (store.get('tracking', false)) startTracking();
+}
+</script>
+</body>
+</html>
